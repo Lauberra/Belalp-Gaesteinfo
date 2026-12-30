@@ -2,8 +2,8 @@ name: Status aktualisieren
 
 on:
   schedule:
-    # UTC: 08–17 Uhr = 08–18 Uhr Schweizer Winterzeit, zweimal pro Stunde
-    - cron: "7,37 8-19 * * *"
+    # Zeiten in UTC: 07–17 UTC = 08–18 Uhr Schweizer Winterzeit (Sommer: 09–19 Uhr), zweimal pro Stunde
+    - cron: "7,37 7-17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -38,5 +38,5 @@ jobs:
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git add status.json
           git commit -m "Status $(TZ=Europe/Zurich date '+%d.%m.%Y %H:%M')"
+          git pull --rebase origin main
           git push
-
