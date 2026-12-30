@@ -1,1 +1,42 @@
+name: Status aktualisieren
+
+on:
+  schedule:
+    # UTC: 05–17 Uhr = 06–18 Uhr Schweizer Winterzeit, zweimal pro Stunde
+    - cron: "7,37 5-17 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-status
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - run: python update_status.py --out status.json
+
+      - name: status.json committen, falls geändert
+        run: |
+          if git diff --quiet -- status.json; then
+            echo "Keine Änderung"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -m "Status $(TZ=Europe/Zurich date '+%d.%m.%Y %H:%M')"
+          git push
 
