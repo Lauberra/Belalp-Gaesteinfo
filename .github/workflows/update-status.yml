@@ -2,8 +2,8 @@ name: Status aktualisieren
 
 on:
   schedule:
-    # UTC: 05–17 Uhr = 06–18 Uhr Schweizer Winterzeit, zweimal pro Stunde
-    - cron: "7,37 5-17 * * *"
+    # UTC: 08–17 Uhr = 08–18 Uhr Schweizer Winterzeit, zweimal pro Stunde
+    - cron: "7,37 8-19 * * *"
   workflow_dispatch:
 
 permissions:
