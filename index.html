@@ -1,0 +1,391 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Belalp Gästeinfo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: helpful mountain companion, crisp like a lift ticket, calm like a snow report
+   IDEA: the station board at the Blatten valley station - departures up the mountain
+   PICTURE: the official piste map with every lift overlaid live
+   COLOUR and TYPE: snow white, deep glacier ink, one signal red (open/closed in green/grey); Barlow Semi Condensed + Barlow
+   LAYOUT: app shell, sticky top, tab bar at bottom, one column up to 760px */
+:root{color-scheme:light;
+--bg:light-dark(#f7f9fb,#0c1620);--card:light-dark(#fff,#132331);--ink:light-dark(#10212f,#e8eff5);
+--mute:light-dark(#566775,#93a6b5);--line:light-dark(#dbe3ea,#22384a);--deep:light-dark(#12324a,#0a1a27);
+--red:#d52b1e;--ok:light-dark(#1f8a4c,#4cc283);--off:light-dark(#8b98a3,#5d7080);--warn:light-dark(#c27800,#f0a93a);
+--sky1:light-dark(#cfe4f3,#13283a);--sky2:light-dark(#f3f8fc,#0c1620);--snow:light-dark(#ffffff,#d9e6ef);--rock:light-dark(#9fb2c1,#3b5164)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,44px)}h2{font-size:26px;margin:28px 0 12px}h3{font-size:19px}
+a{color:inherit}
+.top{background:#f0f0f0;color:#000;padding:14px max(4vw,16px) 14px;border-bottom:1px solid #dcdcdc}
+.top .row{max-width:760px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 20px "Barlow Semi Condensed",sans-serif}
+.brand i{width:30px;height:30px;border-radius:7px;background:var(--red);display:grid;place-items:center}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.07);color:#000;white-space:nowrap}
+main{max-width:760px;margin:auto;padding:0 max(4vw,16px)}
+.view{display:none}.view.on{display:block}
+.hero{background:var(--deep);color:#fff;margin:0 calc(-1*max(4vw,16px));padding:18px max(4vw,16px) 0}
+.hero p{margin:8px 0 0;color:#c6d6e2;max-width:60ch}
+.fig{margin:14px calc(-1*max(4vw,16px)) 0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.mapw{position:relative;min-width:620px;max-width:750px;margin:auto}
+.mapw img{display:block;width:100%;height:auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.lift{cursor:pointer}.lift .hl{opacity:0}.lift.sel .hl,.lift:hover .hl{opacity:1}
+.lift:focus{outline:none}.lift:focus-visible .hl{opacity:1}
+.dash{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.tile b{display:block;font:700 clamp(22px,4.5vw,28px)/1.1 "Barlow Semi Condensed",sans-serif;white-space:nowrap}
+.tile span{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{font-size:13px;color:var(--mute);margin:10px 0}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+button,.btn{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--off)}
+.dot.open{background:var(--ok)}.dot.wait{background:var(--warn)}
+.item small{display:block;color:var(--mute);font-size:13px}
+.item .r{text-align:right;font-size:14px;white-space:nowrap;color:var(--mute)}
+.diff{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.b{background:#1d6fe0}.rd{background:var(--red)}.k{background:light-dark(#111,#e8eff5)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:12px}
+.price{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.price:first-of-type{border-top:0}.price b{white-space:nowrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tel{font-weight:600;white-space:nowrap}
+input[type=search]{width:100%;font:16px Barlow,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;max-width:150px;text-align:center;padding:8px 4px 10px;font-size:13px;text-decoration:none;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px}
+nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs a.on{color:var(--red);font-weight:600}
+.info{background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0 16px;display:none;align-items:center;gap:12px}
+.info .dot{flex:none}
+.info.on{display:flex}
+@media(prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+.lw{display:inline-block;min-width:28px;text-align:center;border-radius:6px;padding:0 6px;color:#fff;font-weight:700}
+.y{background:#e0b000}.err{border-color:var(--red)}
+footer{font-size:13px;color:var(--mute);margin:32px 0 8px}
+.map{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--deep);color:#fff;text-decoration:none;min-height:76px}
+.map svg{width:44px;height:44px;padding:9px;border-radius:10px;background:var(--red);fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.map b{display:block;font:700 20px/1.1 "Barlow Semi Condensed",sans-serif}
+.map small{display:block;color:#c6d6e2;font-size:13px;margin-top:2px}
+.map i{font-style:normal;font-size:22px}
+.wx{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.wx .now{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.wx .now svg{width:56px;height:56px}
+.wx .t{font:700 44px/1 "Barlow Semi Condensed",sans-serif}
+.wx .now small,.wx .d small{display:block;color:var(--mute);font-size:13px}
+.wx .now .r{text-align:right;font-size:14px;white-space:nowrap}
+.wx .days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:12px}
+.wx .d{text-align:center;font-size:14px}
+.wx .d b{display:block;font-weight:600}
+.wx .d svg{width:32px;height:32px;margin:4px auto;display:block}
+.wx svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wx .sun{color:#e0a000}.wx .cl{color:var(--mute)}.wx .pr{color:#1d6fe0}
+.rent b{font-weight:600}.rent small+small{margin-top:2px}.rent a:not(.tel){display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:var(--red);text-decoration:none;min-height:24px}
+.call{display:block;color:inherit;text-decoration:none;border-color:var(--red);min-height:44px}.call b{color:var(--red)}
+.sos{display:block;border-radius:12px;padding:12px;background:var(--red);color:#fff;text-decoration:none;min-height:44px}
+.sos b{display:block;font:700 clamp(22px,4.5vw,28px)/1.1 "Barlow Semi Condensed",sans-serif}
+.sos span{font-size:13px;color:#ffe3e0}
+</style>
+</head>
+<body>
+<header class="top"><div class="row">
+  <div class="brand"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M2 20 9 7l4 6 3-4 6 11z"/></svg></i>Belalp Gästeinfo</div>
+  <span class="pill" id="season">Saisonstart 12. Dezember</span>
+</div></header>
+
+<main>
+<!-- START -->
+<section class="view" id="v-start">
+  <div class="hero">
+    <h1>Blatten–Belalp, 1322 bis 3118 m</h1>
+    <p>Sommer- und Winterdestination am Natischerberg, Blick auf den Grossen Aletschgletscher und 17 Viertausender. Tippe auf eine Bahn im Pistenplan.</p>
+    <div class="fig" id="fig"><div class="mapw"><img src="pistenplan.jpg?v=2026-27" alt="Pistenplan Blatten-Belalp Winter 2026/27" width="750" height="690"><svg id="prof" viewBox="0 0 750 690" role="group" aria-label="Bahnen im Pistenplan, antippen für den Status"></svg></div></div>
+    <div class="info" id="pinfo" role="status"></div>
+  </div>
+  <div class="dash" id="dash"></div>
+  <p class="note" id="stand">Status wird geladen …</p>
+  <div id="sync" hidden><button id="syncbtn" type="button">Jetzt abgleichen</button><p class="note" id="syncmsg" role="status">Nur für dich sichtbar: holt den Stand von belalp.ch und MeteoSchweiz sofort neu.</p></div>
+  <h2>Wetter</h2>
+  <div class="wx" id="wx"><p class="note" style="margin:0">Wetter wird geladen …</p></div>
+  <p class="note" id="wxnote"></p>
+  <h2>Interaktiver Pistenplan</h2>
+  <a class="map" href="https://infosnow.ch/~apgmontagne/?id=54&amp;lang=de&amp;tab=map-wi&amp;sat=&amp;tv=&amp;slopes=1" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg>
+    <span><b>Pistenplan öffnen</b><small>Live-Karte mit allen Bahnen und Pisten, Status in Echtzeit · infosnow.ch</small></span>
+    <i aria-hidden="true">↗</i>
+  </a>
+  <h2>Schnell zu</h2>
+  <div class="grid2">
+    <a class="btn" href="https://www.belalp.ch">Webcams (belalp.ch)</a>
+    <a class="btn" href="https://www.meteoswiss.admin.ch">Wetterprognose MeteoSchweiz</a>
+    <a class="btn" href="https://www.slf.ch">Lawinenbulletin SLF</a>
+    <a class="btn" href="https://www.sbb.ch">Fahrplan nach Blatten (SBB)</a>
+  </div>
+  <h2>Highlights</h2>
+  <div class="list" id="highlights"></div>
+</section>
+
+<!-- LIVE -->
+<section class="view" id="v-live">
+  <h2>Live-Status</h2>
+  <div class="scroll"><div class="seg" role="group" aria-label="Kategorie" id="cat" style="flex-wrap:nowrap"></div></div>
+  <div class="seg" role="group" aria-label="Filter" id="lf"></div>
+  <input type="search" id="q" placeholder="Name oder Nummer suchen" aria-label="Suchen">
+  <div class="list" id="items" style="margin-top:10px"></div>
+  <p class="note" id="stand2"></p>
+</section>
+
+<!-- TICKETS -->
+<section class="view" id="v-tickets">
+  <h2>Magic Pass</h2>
+  <div class="panel">
+    <p style="margin-top:0">Blatten-Belalp gehört seit dem 1. Mai 2025 zum <b>Magic Pass</b>. Das Jahresabo bietet unbegrenzten Zugang zur Belalp und zu allen Partnergebieten.</p>
+    <div class="price"><span>Gültigkeit</span><b>1.5.2026 – 30.4.2027</b></div>
+    <div class="price"><span>Verkauf</span><b>nur online</b></div>
+    <p class="note">Der Preis steigt laufend, früh kaufen lohnt sich.</p>
+    <div class="seg" style="margin-bottom:0">
+      <a class="btn" href="https://www.magicpass.ch/de/" target="_blank" rel="noopener" style="background:var(--deep);color:#fff;border-color:var(--deep)">Magic Pass kaufen</a>
+      <a class="btn" href="https://www.magicpass.ch/de/stations/map" target="_blank" rel="noopener">Alle Destinationen</a>
+      <a class="btn" href="https://www.belalp.ch/de/magic-pass" target="_blank" rel="noopener">Infos auf belalp.ch</a>
+    </div>
+  </div>
+  <h2>Skipässe</h2>
+  <div class="panel">
+    <div class="price"><span>Tageskarte Erwachsene</span><b>ab CHF 74.–</b></div>
+    <div class="price"><span>Tageskarte Jugendliche</span><b>ab CHF 63.–</b></div>
+    <div class="price"><span>Saisonabo Erwachsene / Senioren</span><b>ab CHF 395.–</b></div>
+    <div class="price"><span>Saisonabo Jugendliche</span><b>ab CHF 336.–</b></div>
+    <div class="price"><span>Saisonabo Kinder</span><b>ab CHF 197.50</b></div>
+    <p class="note">Dynamische Preise: Wer früher online kauft, zahlt meist weniger. Richtwerte der Vorsaison, aktuelle Preise im Onlineshop.</p>
+    <a class="btn" href="https://www.belalp.ch">Zum Ticketshop</a>
+  </div>
+  <h2>Rechner</h2>
+  <div class="panel" id="calc">
+    <div class="grid2">
+      <label>Erwachsene <input type="number" id="ca" min="0" value="2" style="width:100%;min-height:44px;font-size:16px"></label>
+      <label>Jugendliche <input type="number" id="cj" min="0" value="1" style="width:100%;min-height:44px;font-size:16px"></label>
+      <label>Skitage <input type="number" id="cd" min="1" value="3" style="width:100%;min-height:44px;font-size:16px"></label>
+    </div>
+    <p style="font:700 32px 'Barlow Semi Condensed',sans-serif;margin:14px 0 0" id="cres"></p>
+    <p class="note">Schätzung mit Tagespreis «ab». Mehrtageskarten sind oft günstiger.</p>
+  </div>
+</section>
+
+<!-- INFO -->
+<section class="view" id="v-info">
+  <h2>Notfall</h2>
+  <div class="grid2">
+    <a class="tile call" href="tel:144" aria-label="144 Sanitätsnotruf anrufen"><b>144</b><span>Sanitätsnotruf · antippen zum Anrufen</span></a>
+    <a class="sos" id="sos" href="https://echosos.com/de/emergency-app" target="_blank" rel="noopener"><b>EchoSOS</b><span>Notruf-App mit Standortübermittlung öffnen</span></a>
+  </div>
+  <p class="note">Pistenunfall: Unfallstelle sichern, Pistendienst über die nächste Bahnstation alarmieren.</p>
+  <h2>Anreise</h2>
+  <div class="panel">
+    <p style="margin-top:0">Per Bahn bis Brig, dann mit dem Postauto nach Blatten bei Naters (rund 8 km). Mit dem Auto bis zum Parkplatz an der Talstation Blatten.</p>
+    <p>Von Blatten mit der <b>8er-Gondel nach Chiematte</b> (direkt ins Skigebiet) oder mit der <b>Luftseilbahn zur Belalp</b> (Dorf, Unterkünfte). Die Belalp ist autofrei.</p>
+  </div>
+  <h2>Familie</h2>
+  <div class="panel">
+    <p style="margin-top:0">Hexenwald mit Zauberteppich und Kinderland, Kinderhort «Rekalino» auf der Belalp für Kinder von 2 bis 8 Jahren. Skischule: skischule-belalp.ch</p>
+  </div>
+  <h2>Mieten</h2>
+  <div class="list">
+    <div class="item rent"><span></span><div><b>Rip Zone Snowshop</b><small>Talstation, 3914 Blatten bei Naters</small><small>Ski, Snowboards, Schlitten und Schneeschuhe mieten, Testmaterial, Service und Reparaturen</small><a href="https://www.rip-zone.ch/vermietung" target="_blank" rel="noopener">rip-zone.ch ↗</a></div><a class="tel" href="tel:+41279233755">+41 27 923 37 55</a></div>
+    <div class="item rent"><span></span><div><b>Gasser Sport</b><small>Haldenweg 19, 3914 Blatten bei Naters</small><small>Tages- und Saisonmiete: Ski und Skischuhe mit Bootfitting, Snowboards, Helme, Rückenpanzer, Schneeschuhe, Schlitten; Service inklusive</small><a href="https://www.gassersport.ch" target="_blank" rel="noopener">gassersport.ch ↗</a></div><a class="tel" href="tel:+41775040314">+41 77 504 03 14</a></div>
+  </div>
+  <p class="note">Öffnungszeiten und Preise auf den Webseiten der Geschäfte.</p>
+  <h2>Kontakt</h2>
+  <div class="list" id="contacts"></div>
+</section>
+<footer>Live-Status aus status.json (Quelle: belalp.ch/de/pisten-status). Inoffizielle Gästeübersicht. Kein Angebot der Belalp Bahnen AG. Angaben ohne Gewähr.</footer>
+</main>
+
+<nav class="tabs" aria-label="Hauptnavigation">
+  <a href="#start" data-v="start"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7v9H3z"/></svg>Start</a>
+  <a href="#live" data-v="live"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Live</a>
+  <a href="#tickets" data-v="tickets"><svg viewBox="0 0 24 24"><path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/></svg>Tickets</a>
+  <a href="#info" data-v="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</a>
+</nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S={Blatten:1322,Tschuggen:1619,Chiematte:2047,Belalp:2094,Bruchegg:2130,Schönbiel:2300,Hohbiel:2680,Sparrhorngrat:2880,Hohstock:3118};
+const X={Blatten:.05,Belalp:.30,Chiematte:.34,Bruchegg:.48,Schönbiel:.56,Hohbiel:.70,Sparrhorngrat:.82,Hohstock:.95};
+// Geometrie der Bahnen (fix in der App), Status kommt aus status.json; Schlüssel = Name ohne Anlagennummer
+const GEO={"Blatten-Belalp":["Blatten","Belalp","Luftseilbahn"],"Blatten-Chiematte":["Blatten","Chiematte","8er-Gondelbahn"],
+ "Kelchbach":["Chiematte","Schönbiel","4er-Sesselbahn"],"Bruchegg":["Bruchegg","Schönbiel","4er-Sessellift"],
+ "Sparrhorn":["Bruchegg","Hohbiel","6er-Sesselbahn"],"Sparrhorngrat":["Hohbiel","Sparrhorngrat","Skilift"],
+ "Hohstock":["Hohbiel","Hohstock","Skilift"],"Färrich":["","","Skilift"],"Stafellift":["","","Skilift"],"Hexenland":["","","Kinderland mit Förderband"]};
+const CATS=[["anlagen","Anlagen"],["pisten","Skipisten"],["winterwandern","Winterwandern"],["schneeschuh","Schneeschuh"],["schlitteln","Schlitteln"],["parks","Fun Parks"],["langlauf","Langlauf"],["weitere","Weitere"]];
+const GRAD={einfach:["b","blau"],mittelschwer:["rd","rot"],schwer:["k","schwarz"],skiroute:["y","Skiroute"]};
+const LW=["","#4caf50","#e0b000","#f08c00","#d52b1e","#7a0f0f"];
+const hl=[["Hohstock 3118 m","Höchster Punkt, Sicht auf 17 Viertausender wie Matterhorn, Dom und Weisshorn"],
+ ["Grosser Aletschgletscher","UNESCO-Welterbe, von vielen Pisten aus sichtbar"],
+ ["Längste Abfahrt","Hohstock bis Blatten, 12,5 km über fast 1800 Höhenmeter"],
+ ["Hexenland","Kinderland mit Zauberteppich, Hexenschuss und Zauberring"]];
+const contacts=[["Belalp Bahnen","+41 27 921 65 10","bahnen@belalp.ch"],["Tourist Center Belalp","+41 27 921 60 40","tourismus@belalp.ch"],["Schneetelefon","+41 27 921 65 25",""]];
+let D=null,cat="anlagen",lfil="all";
+const key=n=>String(n).replace(/^\d{3,5}\s+/,"").trim();
+const st=o=>{const b=String(o.betrieb||"").toLowerCase();return b=="offen"?"open":b.includes("vorbereitung")?"wait":"closed"};
+const lbl={open:"offen",wait:"in Vorbereitung",closed:"geschlossen"};
+const fmtKm=k=>k==null?"":(+k).toLocaleString("de-CH",{maximumFractionDigits:2})+" km";
+const day=d=>{const t=new Date(d+"T00:00:00"),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)};
+
+function season(){const s=D?.saisonstart||"2026-12-12",n=day(s);
+ $("season").textContent=n>1?`Saisonstart in ${n} Tagen`:n==1?"Saisonstart morgen":n==0?"Heute Saisonstart":"Wintersaison läuft";return n}
+function dash(){
+ if(!D){$("dash").innerHTML="";return}
+ const A=D.anlagen||[],P=D.pisten||[];
+ const ao=A.filter(a=>st(a)=="open").length,km=P.filter(p=>st(p)=="open").reduce((s,p)=>s+(+p.km||0),0);
+ const lw=+D.lawinen?.stufe||0,n=season();
+ const t=[[`${ao} / ${A.length}`,"Anlagen offen"],[`${Math.round(km)} / ${D.pistenKmTotal||45} km`,"Pisten offen"],
+  [`${D.schnee?.bergCm??"–"} cm`,`Schnee Berg · Dorf ${D.schnee?.ortCm??"–"} cm`],
+  [lw?`<span class="lw" style="background:${LW[lw]}">${lw}</span> ${esc(D.lawinen.text||"")}`:"–","Lawinengefahr"]];
+ $("dash").innerHTML=t.map((x,i)=>`<div class="tile"><b>${i==3?x[0]:esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
+ const when=new Date(D.aktualisiert);const ws=isNaN(when)?esc(D.aktualisiert):when.toLocaleString("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
+ const txt=`Stand ${ws} Uhr · Quelle: belalp.ch${n>0?` · Saisonstart ${new Date((D.saisonstart||"2026-12-12")+"T00:00").toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric"})}`:""}`;
+ $("stand").textContent=txt;$("stand2").textContent=txt+". Verbindlich ist der Status auf belalp.ch.";
+}
+// MeteoSchweiz-Symbolcodes (Nacht = +100) -> Kategorie und Kurztext
+const WXT={1:"sonnig",2:"meist sonnig",3:"teils sonnig",4:"bedeckt",5:"stark bewölkt",6:"sonnig, einzelne Schauer",7:"sonnig, einzelne Schneeregenschauer",8:"sonnig, einzelne Schneeschauer",9:"bewölkt, Regenschauer",10:"bewölkt, Schneeregen",11:"bewölkt, Schneeschauer",12:"sonnig, Gewitter möglich",13:"bewölkt, Gewitter",14:"bewölkt, leichter Regen",15:"bewölkt, leichter Schneeregen",16:"bewölkt, leichter Schneefall",17:"bewölkt, Regen",18:"bewölkt, Schneeregen",19:"bewölkt, Schneefall",20:"stark bewölkt, Regen",21:"stark bewölkt, Schneeregen",22:"stark bewölkt, starker Schneefall",23:"bewölkt, Gewitter möglich",24:"bewölkt, Gewitter",25:"Gewitter",26:"hohe Wolken",27:"Hochnebel",28:"Nebel",29:"sonnig, vereinzelt Schauer",30:"sonnig, vereinzelt Schneeschauer",31:"sonnig, vereinzelt Schneeregen",32:"sonnig, einige Schauer",33:"wenig Sonne, häufig Regen",34:"wenig Sonne, häufig Schnee",35:"bedeckt, trocken"};
+const wcat=c=>{c=c>100?c-100:c;if([12,13,23,24,25].includes(c)||c>=36)return"storm";if([8,11,16,19,22,30,34].includes(c))return"snow";if([7,10,15,18,21,31].includes(c))return"sleet";if([6,9,14,17,20,29,32,33].includes(c))return"rain";if([27,28].includes(c))return"fog";if([4,5,35].includes(c))return"cloud";if([3,26].includes(c))return"part";return"sun"};
+const CLD='<path class="cl" d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7 11a3.5 3.5 0 0 0 0 7z"/>';
+const SUN=(cx,cy,r)=>`<g class="sun"><circle cx="${cx}" cy="${cy}" r="${r}"/>${[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return`<path d="M${cx+Math.cos(t)*(r+2)} ${cy+Math.sin(t)*(r+2)}L${cx+Math.cos(t)*(r+4)} ${cy+Math.sin(t)*(r+4)}"/>`}).join("")}</g>`;
+const WICO={sun:SUN(12,12,4.5),part:SUN(8,8,3)+CLD,cloud:CLD,fog:'<path class="cl" d="M4 9h16M3 13h18M5 17h14"/>',
+ rain:'<g transform="translate(0,-3)">'+CLD+'</g><path class="pr" d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',
+ snow:'<g transform="translate(0,-3)">'+CLD+'</g><g class="pr"><circle cx="8.5" cy="20" r=".6"/><circle cx="12.5" cy="21" r=".6"/><circle cx="16.5" cy="20" r=".6"/></g>',
+ sleet:'<g transform="translate(0,-3)">'+CLD+'</g><path class="pr" d="M9 19l-1 2M16 19l-1 2"/><circle class="pr" cx="12.5" cy="20.5" r=".6"/>',
+ storm:'<g transform="translate(0,-3)">'+CLD+'</g><path class="sun" d="M13 16l-2 3h3l-2 3"/>'};
+const wico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${WICO[wcat(c)]}</svg>`;
+const wtxt=c=>WXT[c>100?c-100:c]||"";
+function weather(){
+ const W=D?.wetter;if(!W?.tage?.length){$("wx").innerHTML=`<p class="note" style="margin:0">Wetter derzeit nicht verfügbar. <a href="https://www.meteoswiss.admin.ch">Prognose bei MeteoSchweiz</a></p>`;$("wxnote").textContent="";return}
+ const td=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"});
+ let i=W.tage.findIndex(t=>t.datum==td);if(i<0)i=0;
+ const T=W.tage[i],A=W.aktuell,isToday=T.datum==td,rest=W.tage.slice(i+1,i+6);
+ const now=A&&isToday?A:{temp:null,icon:T.icon};
+ const dn=d=>new Date(d+"T12:00:00").toLocaleDateString("de-CH",{weekday:"short"}).replace(".","");
+ $("wx").innerHTML=`<div class="now">${wico(now.icon)}<div><div class="t">${now.temp!=null?Math.round(now.temp)+"°":esc(T.max)+"°"}</div><small>${esc(wtxt(now.icon))}</small></div>
+  <div class="r"><b>${isToday?"Heute":esc(dn(T.datum))}</b><br>${esc(T.max)}° / ${esc(T.min)}°${+T.niederschlagMm>0?`<br><span class="pr">${(+T.niederschlagMm).toLocaleString("de-CH")} mm</span>`:""}</div></div>
+  <div class="days">${rest.map(t=>`<div class="d" title="${esc(wtxt(t.icon))}"><b>${esc(dn(t.datum))}</b>${wico(t.icon)}${esc(t.max)}°<small>${esc(t.min)}°</small></div>`).join("")}</div>`;
+ const st=new Date(W.stand),ss=isNaN(st)?"":st.toLocaleString("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+" Uhr";
+ $("wxnote").innerHTML=`${esc(W.ort||"Blatten")} · Quelle: <a href="https://www.meteoswiss.admin.ch">MeteoSchweiz</a>${ss?` · Stand ${esc(ss)}`:""}`;
+}
+function live(){
+ $("cat").innerHTML=CATS.map(c=>{const L=D?.[c[0]]||[];const o=L.filter(x=>st(x)=="open").length;
+  return `<button data-c="${c[0]}" aria-pressed="${cat==c[0]}" style="flex:none">${c[1]} <small style="opacity:.75;margin-left:6px">${o}/${L.length}</small></button>`}).join("");
+ $("lf").innerHTML=[["all","Alle"],["open","Offen"],["closed","Geschlossen"]].map(f=>`<button data-f="${f[0]}" aria-pressed="${lfil==f[0]}">${f[1]}</button>`).join("");
+ if(!D){$("items").innerHTML=`<div class="item"><span></span><div>Status wird geladen …</div></div>`;return}
+ const q=$("q").value.trim().toLowerCase();
+ const L=(D[cat]||[]).filter(x=>(lfil=="all"||(lfil=="open"?st(x)=="open":st(x)!="open"))&&(!q||(x.name+" "+(x.nr||"")).toLowerCase().includes(q)));
+ $("items").innerHTML=L.length?L.map(x=>{
+  const g=GRAD[x.grad],geo=cat=="anlagen"?GEO[key(x.name)]:null;
+  const sub=[geo?.[2],geo&&geo[0]?`${S[geo[0]]}–${S[geo[1]]} m`:"",g?g[1]:x.grad,fmtKm(x.km),x.zustand&&x.zustand!=x.betrieb&&x.zustand!="keine Meldung"?x.zustand:""].filter(Boolean).join(" · ");
+  return `<div class="item"><span class="dot ${st(x)}"></span><div>${g?`<span class="diff ${g[0]}"></span>`:""}${x.nr?`<b>${esc(x.nr)}</b> `:""}${esc(cat=="anlagen"?key(x.name):x.name)}${sub?`<small>${esc(sub)}</small>`:""}</div><span class="r">${esc(x.betrieb||lbl[st(x)])}</span></div>`}).join("")
+  :`<div class="item"><span></span><div>Keine Einträge für diesen Filter</div></div>`;
+}
+// Lage der Bahnen im Pistenplan 2026/27 (Pixel im Bild 750x690); Status kommt aus status.json
+const MAPL={"Blatten-Belalp":[[322,650],[284,388]],"Blatten-Chiematte":[[314,652],[110,398]],
+ "Kelchbach":[[118,393],[262,320]],"Bruchegg":[[380,385],[268,323]],"Sparrhorn":[[385,383],[568,188]],
+ "Sparrhorngrat":[[575,185],[597,145]],"Hohstock":[[545,186],[385,112]],"Stafellift":[[86,412],[104,400]],
+ "Färrich":[[545,372],[522,318]],"Hexenland":[[150,388]]};
+const COL={open:"#1f8a4c",wait:"#f0a93a",closed:"#5d7080"};
+let sel=-1;
+function prof(){
+ const s=$("prof");let g="";
+ (D?.anlagen||[]).forEach((l,i)=>{const P=MAPL[key(l.name)];if(!P)return;const c=COL[st(l)],pts=P.map(p=>p.join(",")).join(" ");
+  const m=P.length>1?[(P[0][0]+P[P.length-1][0])/2,(P[0][1]+P[P.length-1][1])/2]:P[0];
+  const shape=w=>P.length>1?`<polyline points="${pts}" fill="none" stroke-linecap="round" stroke-linejoin="round" ${w}/>`:`<circle cx="${m[0]}" cy="${m[1]}" ${w}/>`;
+  g+=`<g class="lift${i==sel?" sel":""}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(key(l.name))}: ${esc(l.betrieb||lbl[st(l)])}">
+  ${P.length>1?`<polyline points="${pts}" fill="none" stroke="transparent" stroke-width="24" stroke-linecap="round"/>`:`<circle cx="${m[0]}" cy="${m[1]}" r="18" fill="transparent"/>`}
+  ${P.length>1?`<polyline class="hl" points="${pts}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle class="hl" cx="${m[0]}" cy="${m[1]}" r="12" fill="none" stroke="#fff" stroke-width="3"/>`}
+  ${P.length>1?`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${st(l)=="open"?"0":"6 4"}"/>`:`<circle cx="${m[0]}" cy="${m[1]}" r="9" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="${st(l)=="open"?"0":"5 3"}"/>`}
+  <circle cx="${m[0]}" cy="${m[1]}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/></g>`});
+ s.innerHTML=g;
+}
+function pick(i){const p=$("pinfo"),l=D?.anlagen?.[i];if(!l){sel=-1;p.classList.remove("on");prof();return}
+ sel=i;const G=GEO[key(l.name)]||["","",""],s0=st(l);
+ const route=G[0]?`${G[0]} ${S[G[0]]} m → ${G[1]} ${S[G[1]]} m`:"";
+ const zs=l.zustand&&l.zustand!=l.betrieb&&l.zustand!="keine Meldung"?" · "+l.zustand:"";
+ p.innerHTML=`<span class="dot ${s0}"></span><div><b>${esc(key(l.name))}</b>${G[2]?` · ${esc(G[2])}`:""}<br><span style="color:var(--mute);font-size:14px">${esc(route)}${route?" · ":""}<b style="color:var(--ink)">${esc(l.betrieb||lbl[s0])}</b>${esc(zs)}</span></div>`;
+ p.classList.add("on");prof()}
+$("prof").addEventListener("click",e=>{const g=e.target.closest(".lift");pick(g?+g.dataset.i:-1)});
+$("prof").addEventListener("keydown",e=>{const g=e.target.closest(".lift");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();pick(+g.dataset.i)}});
+{const f=$("fig");requestAnimationFrame(()=>{f.scrollLeft=(f.scrollWidth-f.clientWidth)/2})}
+
+$("highlights").innerHTML=hl.map(h=>`<div class="item"><span class="dot" style="background:var(--red)"></span><div>${esc(h[0])}<small>${esc(h[1])}</small></div><span></span></div>`).join("");
+$("contacts").innerHTML=contacts.map(c=>`<div class="item"><span></span><div>${esc(c[0])}<small>${esc(c[2])}</small></div><a class="tel" href="tel:${c[1].replace(/\s/g,"")}">${esc(c[1])}</a></div>`).join("");
+function calc(){const a=Math.max(0,+$("ca").value||0),j=Math.max(0,+$("cj").value||0),d=Math.max(1,+$("cd").value||1);
+ $("cres").textContent="ca. CHF "+((a*74+j*63)*d).toLocaleString("de-CH")+".–"}
+["ca","cj","cd"].forEach(id=>$(id).addEventListener("input",calc));
+$("cat").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;live();try{localStorage.setItem("belalp-cat",cat)}catch(_){}}});
+$("lf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){lfil=b.dataset.f;live()}});
+$("q").addEventListener("input",live);
+
+async function load(){
+ try{const r=await fetch("status.json",{cache:"no-store"});if(!r.ok)throw new Error(r.status);D=await r.json();}
+ catch(e){if(!D){$("stand").textContent="Status konnte nicht geladen werden. Aktueller Stand auf belalp.ch/de/pisten-status.";$("stand2").textContent=$("stand").textContent}}
+ dash();live();prof();weather();
+}
+function route(){const v=(location.hash||"#start").slice(1),ok=["start","live","tickets","info"].includes(v)?v:"start";
+ document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id=="v-"+ok));
+ document.querySelectorAll("nav.tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v==ok));
+ if(ok=="start")requestAnimationFrame(prof);window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);
+try{const c=localStorage.getItem("belalp-cat");if(CATS.some(x=>x[0]==c))cat=c}catch(_){}
+{const ua=navigator.userAgent,s=$("sos");
+ if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))s.href="https://apps.apple.com/ch/app/echosos/id613058743";
+ else if(/Android/.test(ua))s.href="intent://#Intent;package=ch.mobilemed.echo112;S.browser_fallback_url="+encodeURIComponent("https://play.google.com/store/apps/details?id=ch.mobilemed.echo112")+";end";}
+calc();season();live();route();load();setInterval(load,5*60*1000);
+// Manueller Abgleich: nur für den Besitzer, startet die geplante Aufgabe über «Claude Code Remote»
+(async()=>{try{
+ if(!window.claude?.use)return;
+ const SRV="Claude Code Remote",TRIG="trig_01Fcq3QqsgnGujPTx73nMa1Q";
+ const mcp=await claude.use("mcp");if(!mcp)return;
+ const u=await claude.use("user").catch(()=>null);
+ if(u&&!(await u.isOwner().catch(()=>false)))return;
+ const r=await mcp.listTools(SRV).catch(()=>null);
+ const s=r?.servers?.find(x=>x.server==SRV);
+ if(!s||!s.tools.some(t=>t.name=="fire_trigger"))return;
+ const btn=$("syncbtn"),msg=$("syncmsg");$("sync").hidden=false;
+ btn.addEventListener("click",async()=>{
+  if(btn.disabled)return;btn.disabled=true;msg.textContent="Abgleich wird gestartet …";
+  const before=JSON.stringify(D);
+  try{
+   await mcp.callTool(SRV,"fire_trigger",{trigger_id:TRIG});
+   msg.textContent="Abgleich läuft. Der neue Stand erscheint in ein paar Minuten von selbst.";
+   let n=0;const iv=setInterval(async()=>{n++;await load();
+    if(JSON.stringify(D)!=before){clearInterval(iv);msg.textContent="Status aktualisiert.";btn.disabled=false}
+    else if(n>=20){clearInterval(iv);msg.textContent="Noch kein neuer Stand: belalp.ch hat nichts Neues gemeldet, oder der Lauf dauert länger.";btn.disabled=false}},30000);
+  }catch(e){
+   const c=e?.code;
+   msg.textContent=c=="needs_reauth"?"«Claude Code Remote» bitte in claude.ai unter Einstellungen → Connectors neu verbinden."
+    :c=="server_not_connected"?"«Claude Code Remote» ist nicht verbunden. Prüfe claude.ai unter Einstellungen → Connectors."
+    :c=="approval_required"||c=="not_in_manifest"||c=="consent_required"?"Der Zugriff wurde nicht freigegeben. Erlaube ihn, wenn claude.ai danach fragt."
+    :c=="blocked_by_policy"?"Das Auslösen der Aufgabe ist hier nicht verfügbar."
+    :c=="tool_error"?"Die Aufgabe konnte nicht gestartet werden: "+String(e.message||"")
+    :"Der Abgleich konnte nicht gestartet werden. Versuche es später erneut.";
+   btn.disabled=false}
+ });
+}catch(_){}})();
+}
+</script>
+</body>
+</html>
+
+</body></html>

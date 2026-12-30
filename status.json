@@ -1,0 +1,640 @@
+{
+  "quelle": "https://www.belalp.ch/de/pisten-status",
+  "aktualisiert": "2026-12-29T12:02:00+01:00",
+  "saisonstart": "2026-12-12",
+  "schnee": {
+    "ortCm": 0,
+    "bergCm": 92,
+    "neuOrtCm": 0,
+    "neuBergCm": 0,
+    "letzterSchneefall": "2026-12-29"
+  },
+  "lawinen": {
+    "stufe": 2,
+    "text": "mässig"
+  },
+  "pistenKmTotal": 45,
+  "anlagen": [
+    {
+      "name": "2326 Sparrhorn",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Kelchbach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Bruchegg",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "2325 Blatten-Belalp",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Sparrhorngrat",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Hohstock",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    },
+    {
+      "name": "Stafellift",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Färrich",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Hexenland",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "2324 Blatten-Chiematte",
+      "betrieb": "offen",
+      "zustand": ""
+    }
+  ],
+  "pisten": [
+    {
+      "nr": "1",
+      "name": "Tunnel Westseite",
+      "km": 3.3,
+      "grad": "schwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "2",
+      "name": "Hülsen",
+      "km": 2.2,
+      "grad": "schwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "3",
+      "name": "Häx oben",
+      "km": 1.3,
+      "grad": "schwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "4",
+      "name": "Häx unten",
+      "km": 2.4,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "5",
+      "name": "Grat",
+      "km": 0.8,
+      "grad": "mittelschwer",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "6",
+      "name": "JO-Piste",
+      "km": 0.7,
+      "grad": "mittelschwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "7",
+      "name": "Tola oben",
+      "km": 0.8,
+      "grad": "schwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "8",
+      "name": "Tola unten",
+      "km": 1.3,
+      "grad": "schwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "9",
+      "name": "Gletscher",
+      "km": 1.5,
+      "grad": "schwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "9a",
+      "name": "Aussichtspunkt",
+      "km": 0.4,
+      "grad": "skiroute",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "10",
+      "name": "Aletsch",
+      "km": 3.0,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "11",
+      "name": "Färrichpista",
+      "km": 0.7,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "12",
+      "name": "Kanonenrohr",
+      "km": 0.5,
+      "grad": "schwer",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "13",
+      "name": "Tyndall",
+      "km": 2.1,
+      "grad": "mittelschwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "14",
+      "name": "Aletschbord",
+      "km": 1.5,
+      "grad": "mittelschwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "15",
+      "name": "Rennpiste",
+      "km": 1.2,
+      "grad": "mittelschwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "16",
+      "name": "Lägni",
+      "km": 0.8,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "17",
+      "name": "Piste Nord",
+      "km": 0.5,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "18",
+      "name": "Bruchji",
+      "km": 1.0,
+      "grad": "mittelschwer",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "19",
+      "name": "Loch",
+      "km": 1.4,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "20",
+      "name": "Sattlen",
+      "km": 0.8,
+      "grad": "mittelschwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "21",
+      "name": "Tälli",
+      "km": 1.3,
+      "grad": "mittelschwer",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "22",
+      "name": "Mausefalle",
+      "km": 0.27,
+      "grad": "mittelschwer",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "23",
+      "name": "Stafel",
+      "km": 0.7,
+      "grad": "einfach",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "24",
+      "name": "Tschuggen-Blatten",
+      "km": 3.5,
+      "grad": "einfach",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "25",
+      "name": "Belalp-Tschuggen",
+      "km": 3.8,
+      "grad": "einfach",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "28",
+      "name": "Strasse Bruchegg-Bergstation",
+      "km": 0.7,
+      "grad": "einfach",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "50",
+      "name": "Tunnel Westseite Roti Blatte",
+      "km": 1.4,
+      "grad": "skiroute",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "51",
+      "name": "Rämiflüo",
+      "km": 0.4,
+      "grad": "skiroute",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "52",
+      "name": "Bromat",
+      "km": 2.5,
+      "grad": "skiroute",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "53",
+      "name": "Fülmoos",
+      "km": 0.6,
+      "grad": "skiroute",
+      "betrieb": "offen",
+      "zustand": "pulver"
+    },
+    {
+      "nr": "54",
+      "name": "Ofubiel",
+      "km": 1.1,
+      "grad": "skiroute",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "55",
+      "name": "Schwiibiel",
+      "km": 0.3,
+      "grad": "skiroute",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    }
+  ],
+  "winterwandern": [
+    {
+      "name": "Dynafit Strecke Schönbiel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Dynafit Strecke Hohbiel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "A",
+      "name": "Bergstation Luftseilbahn – Bruchegg – Aletschbord",
+      "km": 3.78,
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "B",
+      "name": "Weisse Meile",
+      "km": 2.22,
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "D",
+      "name": "Schönbiel–Bruchegg",
+      "km": 0.8,
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "E",
+      "name": "Chiematte – Wolfstola – Bergstation Pendelbahn",
+      "km": 2.04,
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "F",
+      "name": "Rischinen – Stausee Gibidum",
+      "km": 1.34,
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "G",
+      "name": "Tschuggen – Mittelstation Pendelbahn",
+      "km": 1.05,
+      "betrieb": "offen",
+      "zustand": ""
+    }
+  ],
+  "schneeschuh": [
+    {
+      "nr": "31",
+      "name": "Lüsgersee-Trail",
+      "km": 1.97,
+      "grad": "leicht",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "32",
+      "name": "Tyndall-Trail",
+      "km": 3.88,
+      "grad": "mittel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "33",
+      "name": "St. Antonius-Trail",
+      "km": 4.2,
+      "grad": "mittel",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    },
+    {
+      "nr": "34",
+      "name": "Holzji-Trail",
+      "km": 6.51,
+      "grad": "schwer",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    },
+    {
+      "nr": "35",
+      "name": "Aletschbord – Tyndall – Trail",
+      "km": 1.1,
+      "grad": "mittel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "nr": "36",
+      "name": "Talstation Blatten – Rischinerwald – Stalden",
+      "km": 2.6,
+      "grad": "leicht",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    }
+  ],
+  "schlitteln": [
+    {
+      "nr": "24",
+      "name": "Tschuggen-Blatten",
+      "km": 3.8,
+      "grad": "leicht",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "25",
+      "name": "Belalp – Tschuggen",
+      "km": 3.3,
+      "grad": "leicht",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "nr": "26",
+      "name": "Chatzulecher",
+      "km": 1.4,
+      "grad": "leicht",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    }
+  ],
+  "parks": [
+    {
+      "name": "Snowpark",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Snowpark Hohbiel",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Hexenschuss",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Funslope Schneekringel",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Wellenmulde",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Playground",
+      "betrieb": "offen",
+      "zustand": ""
+    }
+  ],
+  "langlauf": [
+    {
+      "name": "Chiematte Skating",
+      "km": 1.0,
+      "betrieb": "geschlossen",
+      "zustand": ""
+    }
+  ],
+  "weitere": [
+    {
+      "name": "Winterschatzsuche im Hexenland",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Skischatzsuche",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Startplatz Hohstock",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Startplatz Belalp",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Landeplatz Chiematte",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Startplatz Hohbiel",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    },
+    {
+      "name": "Skischule",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Aussichtspunkt Aletschbord",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Aussichtspunkt Aletschgletscher",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    },
+    {
+      "name": "Infopoint Blatten",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Infopoint Chiematte",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "World Nature Forum",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Avalanche Training Center",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "SOS Hohbiel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Wildbeobachtungsposten Holzji",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Einkaufsladen Commisso",
+      "betrieb": "offen",
+      "zustand": ""
+    }
+  ],
+  "wetter": {
+    "ort": "3914 Belalp",
+    "quelle": "MeteoSchweiz",
+    "stand": "2026-12-30T05:30:00+01:00",
+    "aktuell": {
+      "temp": -2.2,
+      "icon": 101
+    },
+    "tage": [
+      {
+        "datum": "2026-12-30",
+        "icon": 3,
+        "max": 1,
+        "min": -3,
+        "niederschlagMm": 0.0
+      },
+      {
+        "datum": "2026-12-31",
+        "icon": 11,
+        "max": -3,
+        "min": -8,
+        "niederschlagMm": 7.2
+      },
+      {
+        "datum": "2027-01-01",
+        "icon": 19,
+        "max": -6,
+        "min": -9,
+        "niederschlagMm": 15.8
+      },
+      {
+        "datum": "2027-01-02",
+        "icon": 19,
+        "max": -5,
+        "min": -7,
+        "niederschlagMm": 12.3
+      },
+      {
+        "datum": "2027-01-03",
+        "icon": 2,
+        "max": -8,
+        "min": -11,
+        "niederschlagMm": 0.3
+      },
+      {
+        "datum": "2027-01-04",
+        "icon": 3,
+        "max": -8,
+        "min": -14,
+        "niederschlagMm": 0.0
+      }
+    ]
+  }
+}
