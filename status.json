@@ -1,10 +1,10 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-29T12:02:00+01:00",
+  "aktualisiert": "2026-12-30T11:16:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 0,
-    "bergCm": 92,
+    "bergCm": 90,
     "neuOrtCm": 0,
     "neuBergCm": 0,
     "letzterSchneefall": "2026-12-29"
@@ -345,7 +345,7 @@
     },
     {
       "nr": "A",
-      "name": "Bergstation Luftseilbahn – Bruchegg – Aletschbord",
+      "name": "Wanderung von Bergstation Luftseilbahn - Bruchegg - Aletschbord",
       "km": 3.78,
       "betrieb": "offen",
       "zustand": ""
@@ -359,28 +359,28 @@
     },
     {
       "nr": "D",
-      "name": "Schönbiel–Bruchegg",
+      "name": "Schönbiel-Bruchegg",
       "km": 0.8,
       "betrieb": "geschlossen",
       "zustand": ""
     },
     {
       "nr": "E",
-      "name": "Chiematte – Wolfstola – Bergstation Pendelbahn",
+      "name": "Wanderung von Chiematte - Wolfstola - Bergstation Pendelbahn",
       "km": 2.04,
       "betrieb": "geschlossen",
       "zustand": ""
     },
     {
       "nr": "F",
-      "name": "Rischinen – Stausee Gibidum",
+      "name": "Wanderung von Rischinen - Stausee Gibidum",
       "km": 1.34,
       "betrieb": "offen",
       "zustand": ""
     },
     {
       "nr": "G",
-      "name": "Tschuggen – Mittelstation Pendelbahn",
+      "name": "Tschuggen - Mittelstat. Pendelbahn",
       "km": 1.05,
       "betrieb": "offen",
       "zustand": ""
@@ -421,7 +421,7 @@
     },
     {
       "nr": "35",
-      "name": "Aletschbord – Tyndall – Trail",
+      "name": "Aletschbord - Tyndall - Trail",
       "km": 1.1,
       "grad": "mittel",
       "betrieb": "offen",
@@ -429,7 +429,7 @@
     },
     {
       "nr": "36",
-      "name": "Talstation Blatten – Rischinerwald – Stalden",
+      "name": "Wanderung von Talstation Blatten - Rischinerwald - Stalden",
       "km": 2.6,
       "grad": "leicht",
       "betrieb": "ausser Betrieb",
@@ -447,7 +447,7 @@
     },
     {
       "nr": "25",
-      "name": "Belalp – Tschuggen",
+      "name": "Belalp - Tschuggen",
       "km": 3.3,
       "grad": "leicht",
       "betrieb": "geschlossen",
@@ -470,7 +470,7 @@
     },
     {
       "name": "Snowpark Hohbiel",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -529,7 +529,7 @@
       "zustand": ""
     },
     {
-      "name": "Gleitschirm Startplatz Hohbiel",
+      "name": "Gleitschrirm Startplatz Hohbiel",
       "betrieb": "ausser Betrieb",
       "zustand": ""
     },
@@ -587,10 +587,10 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-30T05:30:00+01:00",
+    "stand": "2026-12-30T11:10:00+01:00",
     "aktuell": {
-      "temp": -2.2,
-      "icon": 101
+      "temp": 0.8,
+      "icon": 3
     },
     "tage": [
       {
@@ -609,30 +609,30 @@
       },
       {
         "datum": "2027-01-01",
-        "icon": 19,
-        "max": -6,
+        "icon": 22,
+        "max": -5,
         "min": -9,
-        "niederschlagMm": 15.8
+        "niederschlagMm": 19.0
       },
       {
         "datum": "2027-01-02",
         "icon": 19,
-        "max": -5,
-        "min": -7,
-        "niederschlagMm": 12.3
+        "max": -4,
+        "min": -8,
+        "niederschlagMm": 14.6
       },
       {
         "datum": "2027-01-03",
-        "icon": 2,
+        "icon": 1,
         "max": -8,
         "min": -11,
-        "niederschlagMm": 0.3
+        "niederschlagMm": 0.0
       },
       {
         "datum": "2027-01-04",
-        "icon": 3,
-        "max": -8,
-        "min": -14,
+        "icon": 27,
+        "max": -9,
+        "min": -13,
         "niederschlagMm": 0.0
       }
     ]
