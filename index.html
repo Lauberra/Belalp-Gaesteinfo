@@ -70,7 +70,7 @@ nav.tabs a{flex:1;max-width:150px;text-align:center;padding:8px 4px 10px;font-si
 nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav.tabs a.on{color:var(--red);font-weight:600}
 .info{background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;margin:12px 0 16px;display:none;align-items:center;gap:12px}
-.info .dot{flex:none}
+.info .dot{flex:none}.info .dot.closed{background:var(--red)}
 .info.on{display:flex}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 .lw{display:inline-block;min-width:28px;text-align:center;border-radius:6px;padding:0 6px;color:#fff;font-weight:700}
@@ -307,7 +307,7 @@ const MAPL={"Blatten-Belalp":[[322,650],[284,388]],"Blatten-Chiematte":[[314,652
  "Kelchbach":[[118,393],[262,320]],"Bruchegg":[[380,385],[268,323]],"Sparrhorn":[[385,383],[568,188]],
  "Sparrhorngrat":[[575,185],[597,145]],"Hohstock":[[545,186],[385,112]],"Stafellift":[[86,412],[104,400]],
  "Färrich":[[545,372],[522,318]],"Hexenland":[[150,388]]};
-const COL={open:"#1f8a4c",wait:"#f0a93a",closed:"#5d7080"};
+const COL={open:"#1f8a4c",wait:"#f0a93a",closed:"#d52b1e"};
 let sel=-1;
 function prof(){
  const s=$("prof");let g="";
