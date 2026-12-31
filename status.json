@@ -587,9 +587,9 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-31T09:40:00+01:00",
+    "stand": "2026-12-31T09:50:00+01:00",
     "aktuell": {
-      "temp": -3.9,
+      "temp": -3.8,
       "icon": 16
     },
     "tage": [
