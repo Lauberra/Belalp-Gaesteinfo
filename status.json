@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-31T10:32:00+01:00",
+  "aktualisiert": "2026-12-31T11:02:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -17,7 +17,7 @@
   "anlagen": [
     {
       "name": "2326 Sparrhorn",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -37,7 +37,7 @@
     },
     {
       "name": "Sparrhorngrat",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -587,24 +587,24 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-31T10:30:00+01:00",
+    "stand": "2026-12-31T11:00:00+01:00",
     "aktuell": {
-      "temp": -3.8,
-      "icon": 8
+      "temp": -3.0,
+      "icon": 16
     },
     "tage": [
       {
         "datum": "2026-12-31",
-        "icon": 11,
+        "icon": 34,
         "max": -2,
         "min": -9,
-        "niederschlagMm": 6.9
+        "niederschlagMm": 7.6
       },
       {
         "datum": "2027-01-01",
         "icon": 34,
         "max": -5,
-        "min": -10,
+        "min": -9,
         "niederschlagMm": 18.0
       },
       {
