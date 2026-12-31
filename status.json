@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-31T09:32:00+01:00",
+  "aktualisiert": "2026-12-31T09:46:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -504,6 +504,41 @@
   ],
   "weitere": [
     {
+      "name": "Infopoint Blatten",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Infopoint Chiematte",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "World Nature Forum",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Avalanche Training Center",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "SOS Hohbiel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Wildbeobachtungsposten Holzji",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Einkaufsladen Commisso",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
       "name": "Winterschatzsuche im Hexenland",
       "betrieb": "offen",
       "zustand": ""
@@ -547,50 +582,15 @@
       "name": "Aussichtspunkt Aletschgletscher",
       "betrieb": "ausser Betrieb",
       "zustand": ""
-    },
-    {
-      "name": "Infopoint Blatten",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Infopoint Chiematte",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "World Nature Forum",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Avalanche Training Center",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "SOS Hohbiel",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Wildbeobachtungsposten Holzji",
-      "betrieb": "geschlossen",
-      "zustand": ""
-    },
-    {
-      "name": "Einkaufsladen Commisso",
-      "betrieb": "offen",
-      "zustand": ""
     }
   ],
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-31T09:30:00+01:00",
+    "stand": "2026-12-31T09:40:00+01:00",
     "aktuell": {
       "temp": -3.9,
-      "icon": 19
+      "icon": 16
     },
     "tage": [
       {
@@ -598,21 +598,21 @@
         "icon": 11,
         "max": -2,
         "min": -9,
-        "niederschlagMm": 9.9
+        "niederschlagMm": 8.5
       },
       {
         "datum": "2027-01-01",
-        "icon": 22,
+        "icon": 34,
         "max": -5,
         "min": -10,
-        "niederschlagMm": 18.7
+        "niederschlagMm": 17.8
       },
       {
         "datum": "2027-01-02",
         "icon": 19,
         "max": -4,
         "min": -8,
-        "niederschlagMm": 11.7
+        "niederschlagMm": 11.8
       },
       {
         "datum": "2027-01-03",
