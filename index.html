@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -49,6 +48,7 @@ main{max-width:760px;margin:auto;padding:0 max(4vw,16px)}
 button,.btn{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .item{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
 .item:first-child{border-top:0}
@@ -74,6 +74,7 @@ nav.tabs a.on{color:var(--red);font-weight:600}
 .info.on{display:flex}
 @media(prefers-reduced-motion:no-preference){.view.on{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 .lw{display:inline-block;min-width:28px;text-align:center;border-radius:6px;padding:0 6px;color:#fff;font-weight:700}
+.tile .lw{color:#fff;font-size:inherit}.tile .lw.dk{color:#10212f}
 .y{background:#e0b000}.err{border-color:var(--red)}
 footer{font-size:13px;color:var(--mute);margin:32px 0 8px}
 .map{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px;border-radius:12px;background:var(--deep);color:#fff;text-decoration:none;min-height:76px}
@@ -255,7 +256,7 @@ function dash(){
  const lw=+D.lawinen?.stufe||0,n=season();
  const t=[[`${ao} / ${A.length}`,"Anlagen offen"],[`${Math.round(km)} / ${D.pistenKmTotal||45} km`,"Pisten offen"],
   [`${D.schnee?.bergCm??"–"} cm`,`Schnee Berg · Dorf ${D.schnee?.ortCm??"–"} cm`],
-  [lw?`<span class="lw" style="background:${LW[lw]}">${lw}</span> ${esc(D.lawinen.text||"")}`:"–","Lawinengefahr"]];
+  [lw?`<span class="lw${lw<4?" dk":""}" style="background:${LW[lw]}">${lw}</span> ${esc(D.lawinen.text||"")}`:"–","Lawinengefahr"]];
  $("dash").innerHTML=t.map((x,i)=>`<div class="tile"><b>${i==3?x[0]:esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("");
  const when=new Date(D.aktualisiert);const ws=isNaN(when)?esc(D.aktualisiert):when.toLocaleString("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"});
  const txt=`Stand ${ws} Uhr · Quelle: belalp.ch${n>0?` · Saisonstart ${new Date((D.saisonstart||"2026-12-12")+"T00:00").toLocaleDateString("de-CH",{day:"numeric",month:"long",year:"numeric"})}`:""}`;
@@ -270,9 +271,10 @@ const WICO={sun:SUN(12,12,4.5),part:SUN(8,8,3)+CLD,cloud:CLD,fog:'<path class="c
  rain:'<g transform="translate(0,-3)">'+CLD+'</g><path class="pr" d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/>',
  snow:'<g transform="translate(0,-3)">'+CLD+'</g><g class="pr"><circle cx="8.5" cy="20" r=".6"/><circle cx="12.5" cy="21" r=".6"/><circle cx="16.5" cy="20" r=".6"/></g>',
  sleet:'<g transform="translate(0,-3)">'+CLD+'</g><path class="pr" d="M9 19l-1 2M16 19l-1 2"/><circle class="pr" cx="12.5" cy="20.5" r=".6"/>',
+ moon:'<path class="sun" d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/>',
  storm:'<g transform="translate(0,-3)">'+CLD+'</g><path class="sun" d="M13 16l-2 3h3l-2 3"/>'};
-const wico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${WICO[wcat(c)]}</svg>`;
-const wtxt=c=>WXT[c>100?c-100:c]||"";
+const wico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${WICO[c>100&&wcat(c)=="sun"?"moon":c>100&&wcat(c)=="part"?"cloud":wcat(c)]}</svg>`;
+const wtxt=c=>c>100?(WXT[c-100]||"").replace("wenig Sonne","bewölkt").replace("sonnig","klar"):WXT[c]||"";
 function weather(){
  const W=D?.wetter;if(!W?.tage?.length){$("wx").innerHTML=`<p class="note" style="margin:0">Wetter derzeit nicht verfügbar. <a href="https://www.meteoswiss.admin.ch">Prognose bei MeteoSchweiz</a></p>`;$("wxnote").textContent="";return}
  const td=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"});
@@ -316,7 +318,9 @@ function prof(){
   ${P.length>1?`<polyline class="hl" points="${pts}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle class="hl" cx="${m[0]}" cy="${m[1]}" r="12" fill="none" stroke="#fff" stroke-width="3"/>`}
   ${P.length>1?`<polyline points="${pts}" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${st(l)=="open"?"0":"6 4"}"/>`:`<circle cx="${m[0]}" cy="${m[1]}" r="9" fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="${st(l)=="open"?"0":"5 3"}"/>`}
   <circle cx="${m[0]}" cy="${m[1]}" r="7" fill="${c}" stroke="#fff" stroke-width="2"/></g>`});
+ const f=s.contains(document.activeElement)?document.activeElement.dataset.i:null;
  s.innerHTML=g;
+ if(f!=null)s.querySelector(`[data-i="${f}"]`)?.focus({preventScroll:true});
 }
 function pick(i){const p=$("pinfo"),l=D?.anlagen?.[i];if(!l){sel=-1;p.classList.remove("on");prof();return}
  sel=i;const G=GEO[key(l.name)]||["","",""],s0=st(l);
@@ -387,5 +391,3 @@ calc();season();live();route();load();setInterval(load,5*60*1000);
 </script>
 </body>
 </html>
-
-</body></html>
