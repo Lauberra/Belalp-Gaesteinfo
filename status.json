@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-31T18:46:00+01:00",
+  "aktualisiert": "2026-12-31T22:16:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -550,7 +550,7 @@
     },
     {
       "name": "Infopoint Blatten",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -587,32 +587,32 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-31T18:50:00+01:00",
+    "stand": "2026-12-31T22:20:00+01:00",
     "aktuell": {
-      "temp": -7.0,
-      "icon": 102
+      "temp": -7.8,
+      "icon": 130
     },
     "tage": [
       {
         "datum": "2026-12-31",
         "icon": 11,
         "max": -2,
-        "min": -9,
-        "niederschlagMm": 6.2
+        "min": -8,
+        "niederschlagMm": 5.3
       },
       {
         "datum": "2027-01-01",
         "icon": 34,
         "max": -5,
         "min": -9,
-        "niederschlagMm": 17.3
+        "niederschlagMm": 15.5
       },
       {
         "datum": "2027-01-02",
         "icon": 19,
         "max": -5,
         "min": -9,
-        "niederschlagMm": 7.1
+        "niederschlagMm": 3.8
       },
       {
         "datum": "2027-01-03",
@@ -630,10 +630,10 @@
       },
       {
         "datum": "2027-01-05",
-        "icon": 3,
+        "icon": 2,
         "max": -8,
         "min": -14,
-        "niederschlagMm": 0.7
+        "niederschlagMm": 0.1
       }
     ]
   }
