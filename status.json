@@ -1,13 +1,13 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-30T22:32:00+01:00",
+  "aktualisiert": "2026-12-31T09:16:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
-    "ortCm": 0,
-    "bergCm": 90,
+    "ortCm": 1,
+    "bergCm": 100,
     "neuOrtCm": 0,
-    "neuBergCm": 0,
-    "letzterSchneefall": "2026-12-29"
+    "neuBergCm": 12,
+    "letzterSchneefall": "2026-12-31"
   },
   "lawinen": {
     "stufe": 2,
@@ -505,12 +505,12 @@
   "weitere": [
     {
       "name": "Winterschatzsuche im Hexenland",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "Skischatzsuche",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -535,7 +535,7 @@
     },
     {
       "name": "Skischule",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -550,12 +550,12 @@
     },
     {
       "name": "Infopoint Blatten",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "Infopoint Chiematte",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -565,12 +565,12 @@
     },
     {
       "name": "Avalanche Training Center",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "SOS Hohbiel",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -587,44 +587,37 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-30T22:30:00+01:00",
+    "stand": "2026-12-31T09:20:00+01:00",
     "aktuell": {
-      "temp": -1.8,
-      "icon": 135
+      "temp": -4.0,
+      "icon": 19
     },
     "tage": [
       {
-        "datum": "2026-12-30",
-        "icon": 3,
-        "max": 1,
-        "min": -3,
-        "niederschlagMm": 0.1
-      },
-      {
         "datum": "2026-12-31",
         "icon": 11,
-        "max": -3,
+        "max": -2,
         "min": -9,
-        "niederschlagMm": 7.8
+        "niederschlagMm": 9.9
       },
       {
         "datum": "2027-01-01",
         "icon": 22,
         "max": -5,
-        "min": -9,
-        "niederschlagMm": 20.7
+        "min": -10,
+        "niederschlagMm": 18.7
       },
       {
         "datum": "2027-01-02",
-        "icon": 11,
+        "icon": 19,
         "max": -4,
-        "min": -9,
-        "niederschlagMm": 11.4
+        "min": -8,
+        "niederschlagMm": 11.7
       },
       {
         "datum": "2027-01-03",
-        "icon": 1,
-        "max": -9,
+        "icon": 2,
+        "max": -8,
         "min": -12,
         "niederschlagMm": 0.0
       },
@@ -634,6 +627,13 @@
         "max": -10,
         "min": -13,
         "niederschlagMm": 0.0
+      },
+      {
+        "datum": "2027-01-05",
+        "icon": 3,
+        "max": -7,
+        "min": -15,
+        "niederschlagMm": 0.7
       }
     ]
   }
