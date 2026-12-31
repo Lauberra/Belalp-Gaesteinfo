@@ -130,10 +130,10 @@ footer{font-size:13px;color:var(--mute);margin:32px 0 8px}
   </a>
   <h2>Schnell zu</h2>
   <div class="grid2">
-    <a class="btn" href="https://www.belalp.ch">Webcams (belalp.ch)</a>
-    <a class="btn" href="https://www.meteoswiss.admin.ch">Wetterprognose MeteoSchweiz</a>
-    <a class="btn" href="https://www.slf.ch">Lawinenbulletin SLF</a>
-    <a class="btn" href="https://www.sbb.ch">Fahrplan nach Blatten (SBB)</a>
+    <a class="btn" href="https://www.belalp.ch" target="_blank" rel="noopener">Webcams (belalp.ch)</a>
+    <a class="btn" href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">Wetterprognose MeteoSchweiz</a>
+    <a class="btn" href="https://www.slf.ch" target="_blank" rel="noopener">Lawinenbulletin SLF</a>
+    <a class="btn" href="https://www.sbb.ch" target="_blank" rel="noopener">Fahrplan nach Blatten (SBB)</a>
   </div>
   <h2>Highlights</h2>
   <div class="list" id="highlights"></div>
@@ -171,7 +171,7 @@ footer{font-size:13px;color:var(--mute);margin:32px 0 8px}
     <div class="price"><span>Saisonabo Jugendliche</span><b>ab CHF 336.–</b></div>
     <div class="price"><span>Saisonabo Kinder</span><b>ab CHF 197.50</b></div>
     <p class="note">Dynamische Preise: Wer früher online kauft, zahlt meist weniger. Richtwerte der Vorsaison, aktuelle Preise im Onlineshop.</p>
-    <a class="btn" href="https://www.belalp.ch">Zum Ticketshop</a>
+    <a class="btn" href="https://www.belalp.ch" target="_blank" rel="noopener">Zum Ticketshop</a>
   </div>
   <h2>Rechner</h2>
   <div class="panel" id="calc">
@@ -276,7 +276,7 @@ const WICO={sun:SUN(12,12,4.5),part:SUN(8,8,3)+CLD,cloud:CLD,fog:'<path class="c
 const wico=c=>`<svg viewBox="0 0 24 24" aria-hidden="true">${WICO[c>100&&wcat(c)=="sun"?"moon":c>100&&wcat(c)=="part"?"cloud":wcat(c)]}</svg>`;
 const wtxt=c=>c>100?(WXT[c-100]||"").replace("wenig Sonne","bewölkt").replace("sonnig","klar"):WXT[c]||"";
 function weather(){
- const W=D?.wetter;if(!W?.tage?.length){$("wx").innerHTML=`<p class="note" style="margin:0">Wetter derzeit nicht verfügbar. <a href="https://www.meteoswiss.admin.ch">Prognose bei MeteoSchweiz</a></p>`;$("wxnote").textContent="";return}
+ const W=D?.wetter;if(!W?.tage?.length){$("wx").innerHTML=`<p class="note" style="margin:0">Wetter derzeit nicht verfügbar. <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">Prognose bei MeteoSchweiz</a></p>`;$("wxnote").textContent="";return}
  const td=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Zurich"});
  let i=W.tage.findIndex(t=>t.datum==td);if(i<0)i=0;
  const T=W.tage[i],A=W.aktuell,isToday=T.datum==td,rest=W.tage.slice(i+1,i+6);
@@ -286,7 +286,7 @@ function weather(){
   <div class="r"><b>${isToday?"Heute":esc(dn(T.datum))}</b><br>${esc(T.max)}° / ${esc(T.min)}°${+T.niederschlagMm>0?`<br><span class="pr">${(+T.niederschlagMm).toLocaleString("de-CH")} mm</span>`:""}</div></div>
   <div class="days">${rest.map(t=>`<div class="d" title="${esc(wtxt(t.icon))}"><b>${esc(dn(t.datum))}</b>${wico(t.icon)}${esc(t.max)}°<small>${esc(t.min)}°</small></div>`).join("")}</div>`;
  const st=new Date(W.stand),ss=isNaN(st)?"":st.toLocaleString("de-CH",{timeZone:"Europe/Zurich",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+" Uhr";
- $("wxnote").innerHTML=`${esc(W.ort||"Blatten")} · Quelle: <a href="https://www.meteoswiss.admin.ch">MeteoSchweiz</a>${ss?` · Stand ${esc(ss)}`:""}`;
+ $("wxnote").innerHTML=`${esc(W.ort||"Blatten")} · Quelle: <a href="https://www.meteoswiss.admin.ch" target="_blank" rel="noopener">MeteoSchweiz</a>${ss?` · Stand ${esc(ss)}`:""}`;
 }
 function live(){
  $("cat").innerHTML=CATS.map(c=>{const L=D?.[c[0]]||[];const o=L.filter(x=>st(x)=="open").length;
