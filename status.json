@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-31T15:22:00+01:00",
+  "aktualisiert": "2026-12-31T15:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -485,7 +485,7 @@
     },
     {
       "name": "Wellenmulde",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -587,10 +587,10 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-31T15:20:00+01:00",
+    "stand": "2026-12-31T15:30:00+01:00",
     "aktuell": {
-      "temp": -5.2,
-      "icon": 4
+      "temp": -5.0,
+      "icon": 3
     },
     "tage": [
       {
@@ -598,7 +598,7 @@
         "icon": 11,
         "max": -2,
         "min": -9,
-        "niederschlagMm": 5.4
+        "niederschlagMm": 5.8
       },
       {
         "datum": "2027-01-01",
