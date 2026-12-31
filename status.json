@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2026-12-31T15:02:00+01:00",
+  "aktualisiert": "2026-12-31T15:22:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -470,12 +470,12 @@
     },
     {
       "name": "Snowpark Hohbiel",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
       "name": "Hexenschuss",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -485,12 +485,12 @@
     },
     {
       "name": "Wellenmulde",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
       "name": "Playground",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     }
   ],
@@ -587,9 +587,9 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2026-12-31T15:00:00+01:00",
+    "stand": "2026-12-31T15:20:00+01:00",
     "aktuell": {
-      "temp": -4.7,
+      "temp": -5.2,
       "icon": 4
     },
     "tage": [
