@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-01T11:16:00+01:00",
+  "aktualisiert": "2027-01-01T11:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -10,8 +10,8 @@
     "letzterSchneefall": "2026-12-31"
   },
   "lawinen": {
-    "stufe": 2,
-    "text": "mässig"
+    "stufe": 3,
+    "text": "erheblich"
   },
   "pistenKmTotal": 45,
   "anlagen": [
@@ -475,7 +475,7 @@
     },
     {
       "name": "Hexenschuss",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -587,9 +587,9 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-01T11:20:00+01:00",
+    "stand": "2027-01-01T11:30:00+01:00",
     "aktuell": {
-      "temp": -7.6,
+      "temp": -7.4,
       "icon": 5
     },
     "tage": [
@@ -598,7 +598,7 @@
         "icon": 34,
         "max": -5,
         "min": -10,
-        "niederschlagMm": 14.8
+        "niederschlagMm": 15.3
       },
       {
         "datum": "2027-01-02",
