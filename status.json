@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-01T09:16:00+01:00",
+  "aktualisiert": "2027-01-01T09:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -587,7 +587,7 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-01T09:20:00+01:00",
+    "stand": "2027-01-01T09:30:00+01:00",
     "aktuell": {
       "temp": -9.3,
       "icon": 3
@@ -598,14 +598,14 @@
         "icon": 34,
         "max": -5,
         "min": -10,
-        "niederschlagMm": 13.5
+        "niederschlagMm": 15.1
       },
       {
         "datum": "2027-01-02",
-        "icon": 8,
-        "max": -6,
+        "icon": 19,
+        "max": -5,
         "min": -10,
-        "niederschlagMm": 2.0
+        "niederschlagMm": 2.5
       },
       {
         "datum": "2027-01-03",
