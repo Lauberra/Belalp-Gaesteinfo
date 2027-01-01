@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-01T14:16:00+01:00",
+  "aktualisiert": "2027-01-01T14:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -504,6 +504,36 @@
   ],
   "weitere": [
     {
+      "name": "Infopoint Chiematte",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "World Nature Forum",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Avalanche Training Center",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "SOS Hohbiel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Wildbeobachtungsposten Holzji",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Einkaufsladen Commisso",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
       "name": "Winterschatzsuche im Hexenland",
       "betrieb": "offen",
       "zustand": ""
@@ -552,42 +582,12 @@
       "name": "Infopoint Blatten",
       "betrieb": "offen",
       "zustand": ""
-    },
-    {
-      "name": "Infopoint Chiematte",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "World Nature Forum",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Avalanche Training Center",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "SOS Hohbiel",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Wildbeobachtungsposten Holzji",
-      "betrieb": "geschlossen",
-      "zustand": ""
-    },
-    {
-      "name": "Einkaufsladen Commisso",
-      "betrieb": "offen",
-      "zustand": ""
     }
   ],
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-01T14:20:00+01:00",
+    "stand": "2027-01-01T14:30:00+01:00",
     "aktuell": {
       "temp": -7.2,
       "icon": 16
@@ -598,7 +598,7 @@
         "icon": 34,
         "max": -6,
         "min": -10,
-        "niederschlagMm": 13.6
+        "niederschlagMm": 13.4
       },
       {
         "datum": "2027-01-02",
