@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-01T09:32:00+01:00",
+  "aktualisiert": "2027-01-01T09:46:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -504,6 +504,31 @@
   ],
   "weitere": [
     {
+      "name": "World Nature Forum",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Avalanche Training Center",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "SOS Hohbiel",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Wildbeobachtungsposten Holzji",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Einkaufsladen Commisso",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
       "name": "Winterschatzsuche im Hexenland",
       "betrieb": "offen",
       "zustand": ""
@@ -557,39 +582,14 @@
       "name": "Infopoint Chiematte",
       "betrieb": "offen",
       "zustand": ""
-    },
-    {
-      "name": "World Nature Forum",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Avalanche Training Center",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "SOS Hohbiel",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Wildbeobachtungsposten Holzji",
-      "betrieb": "geschlossen",
-      "zustand": ""
-    },
-    {
-      "name": "Einkaufsladen Commisso",
-      "betrieb": "offen",
-      "zustand": ""
     }
   ],
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-01T09:30:00+01:00",
+    "stand": "2027-01-01T09:50:00+01:00",
     "aktuell": {
-      "temp": -9.3,
+      "temp": -9.1,
       "icon": 3
     },
     "tage": [
