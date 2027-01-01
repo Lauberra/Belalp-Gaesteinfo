@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Belalp Gästeinfo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;0&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: helpful mountain companion, crisp like a lift ticket, calm like a snow report
    IDEA: the station board at the Blatten valley station - departures up the mountain
@@ -191,7 +191,7 @@ footer{font-size:13px;color:var(--mute);margin:32px 0 8px}
   </div>
   <h2>Familie</h2>
   <div class="list">
-    <div class="item rent"><span></span><div><b>Hexenland</b><small>Im Hexenland auf der Belalp lernen Kinder auf spielerische Art Ski- und Snowboardfahren. Direkt bei der Bergstation der Gondelbahn auf der Belalp wartet das kostenlose Hexenland auf die kleinen Gäste. Kinderhort «Rekalino» auf der Belalp für Kinder von 2 bis 8 Jahren. </br>Skischule: </small><a href="http://www.skischule-belalp.ch" target="_blank" rel="noopener">skischule-belalp.ch ↗</a></div>
+    <div class="item rent"><span></span><div><b>Hexenland</b><small>Im Hexenland auf der Belalp lernen Kinder auf spielerische Art Ski- und Snowboardfahren. Direkt bei der Bergstation der Gondelbahn auf der Belalp wartet das kostenlose Hexenland auf die kleinen Gäste. Kinderhort «Rekalino» auf der Belalp für Kinder von 2 bis 8 Jahren. <br>Skischule: </small><a href="http://www.skischule-belalp.ch" target="_blank" rel="noopener">skischule-belalp.ch ↗</a></div></div>
   </div>
   <h2>Mieten</h2>
   <div class="list">
@@ -328,9 +328,6 @@ $("prof").addEventListener("keydown",e=>{const g=e.target.closest(".lift");if(g&
 
 $("highlights").innerHTML=hl.map(h=>`<div class="item"><span class="dot" style="background:var(--red)"></span><div>${esc(h[0])}<small>${esc(h[1])}</small></div><span></span></div>`).join("");
 $("contacts").innerHTML=contacts.map(c=>`<div class="item"><span></span><div>${esc(c[0])}<small>${esc(c[2])}</small></div><a class="tel" href="tel:${c[1].replace(/\s/g,"")}">${esc(c[1])}</a></div>`).join("");
-function calc(){const a=Math.max(0,+$("ca").value||0),j=Math.max(0,+$("cj").value||0),d=Math.max(1,+$("cd").value||1);
- $("cres").textContent="ca. CHF "+((a*74+j*63)*d).toLocaleString("de-CH")+".–"}
-["ca","cj","cd"].forEach(id=>$(id).addEventListener("input",calc));
 $("cat").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.c;live();try{localStorage.setItem("belalp-cat",cat)}catch(_){}}});
 $("lf").addEventListener("click",e=>{const b=e.target.closest("button");if(b){lfil=b.dataset.f;live()}});
 $("q").addEventListener("input",live);
@@ -349,7 +346,7 @@ try{const c=localStorage.getItem("belalp-cat");if(CATS.some(x=>x[0]==c))cat=c}ca
 {const ua=navigator.userAgent,s=$("sos");
  if(/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1))s.href="https://apps.apple.com/ch/app/echosos/id613058743";
  else if(/Android/.test(ua))s.href="intent://#Intent;package=ch.mobilemed.echo112;S.browser_fallback_url="+encodeURIComponent("https://play.google.com/store/apps/details?id=ch.mobilemed.echo112")+";end";}
-calc();season();live();route();load();setInterval(load,5*60*1000);
+season();live();route();load();setInterval(load,5*60*1000);
 // Manueller Abgleich: nur für den Besitzer, startet die geplante Aufgabe über «Claude Code Remote»
 (async()=>{try{
  if(!window.claude?.use)return;
