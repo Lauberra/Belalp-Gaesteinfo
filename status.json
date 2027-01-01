@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-01T08:46:00+01:00",
+  "aktualisiert": "2027-01-01T09:02:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 1,
@@ -505,12 +505,12 @@
   "weitere": [
     {
       "name": "Winterschatzsuche im Hexenland",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "Skischatzsuche",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -535,7 +535,7 @@
     },
     {
       "name": "Skischule",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -555,7 +555,7 @@
     },
     {
       "name": "Infopoint Chiematte",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -565,12 +565,12 @@
     },
     {
       "name": "Avalanche Training Center",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "SOS Hohbiel",
-      "betrieb": "geschlossen",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -587,25 +587,25 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-01T08:50:00+01:00",
+    "stand": "2027-01-01T09:00:00+01:00",
     "aktuell": {
-      "temp": -9.4,
-      "icon": 1
+      "temp": -9.5,
+      "icon": 2
     },
     "tage": [
       {
         "datum": "2027-01-01",
         "icon": 34,
         "max": -5,
-        "min": -9,
-        "niederschlagMm": 14.5
+        "min": -10,
+        "niederschlagMm": 13.5
       },
       {
         "datum": "2027-01-02",
         "icon": 8,
         "max": -6,
         "min": -10,
-        "niederschlagMm": 2.1
+        "niederschlagMm": 2.0
       },
       {
         "datum": "2027-01-03",
@@ -632,8 +632,8 @@
         "datum": "2027-01-06",
         "icon": 19,
         "max": -3,
-        "min": -9,
-        "niederschlagMm": 6.9
+        "min": -8,
+        "niederschlagMm": 6.0
       }
     ]
   }
