@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-02T15:46:00+01:00",
+  "aktualisiert": "2027-01-02T16:02:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 10,
@@ -505,12 +505,12 @@
   "weitere": [
     {
       "name": "Winterschatzsuche im Hexenland",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
       "name": "Skischatzsuche",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -535,7 +535,7 @@
     },
     {
       "name": "Skischule",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -555,7 +555,7 @@
     },
     {
       "name": "Infopoint Chiematte",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -565,12 +565,12 @@
     },
     {
       "name": "Avalanche Training Center",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
       "name": "SOS Hohbiel",
-      "betrieb": "offen",
+      "betrieb": "geschlossen",
       "zustand": ""
     },
     {
@@ -587,9 +587,9 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-02T15:50:00+01:00",
+    "stand": "2027-01-02T16:00:00+01:00",
     "aktuell": {
-      "temp": -5.5,
+      "temp": -5.6,
       "icon": 4
     },
     "tage": [
