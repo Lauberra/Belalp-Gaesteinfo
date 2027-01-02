@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-02T14:16:00+01:00",
+  "aktualisiert": "2027-01-02T14:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 10,
@@ -504,41 +504,6 @@
   ],
   "weitere": [
     {
-      "name": "Winterschatzsuche im Hexenland",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Skischatzsuche",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
-      "name": "Gleitschirm Startplatz Hohstock",
-      "betrieb": "geschlossen",
-      "zustand": ""
-    },
-    {
-      "name": "Gleitschirm Startplatz Belalp",
-      "betrieb": "geschlossen",
-      "zustand": ""
-    },
-    {
-      "name": "Gleitschirm Landeplatz Chiematte",
-      "betrieb": "geschlossen",
-      "zustand": ""
-    },
-    {
-      "name": "Gleitschrirm Startplatz Hohbiel",
-      "betrieb": "ausser Betrieb",
-      "zustand": ""
-    },
-    {
-      "name": "Skischule",
-      "betrieb": "offen",
-      "zustand": ""
-    },
-    {
       "name": "Aussichtspunkt Aletschbord",
       "betrieb": "offen",
       "zustand": ""
@@ -582,23 +547,58 @@
       "name": "Einkaufsladen Commisso",
       "betrieb": "offen",
       "zustand": ""
+    },
+    {
+      "name": "Winterschatzsuche im Hexenland",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Skischatzsuche",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Startplatz Hohstock",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Startplatz Belalp",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschirm Landeplatz Chiematte",
+      "betrieb": "geschlossen",
+      "zustand": ""
+    },
+    {
+      "name": "Gleitschrirm Startplatz Hohbiel",
+      "betrieb": "ausser Betrieb",
+      "zustand": ""
+    },
+    {
+      "name": "Skischule",
+      "betrieb": "offen",
+      "zustand": ""
     }
   ],
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-02T14:20:00+01:00",
+    "stand": "2027-01-02T14:30:00+01:00",
     "aktuell": {
-      "temp": -4.8,
-      "icon": 8
+      "temp": -4.9,
+      "icon": 16
     },
     "tage": [
       {
         "datum": "2027-01-02",
         "icon": 11,
-        "max": -4,
+        "max": -5,
         "min": -11,
-        "niederschlagMm": 7.1
+        "niederschlagMm": 7.4
       },
       {
         "datum": "2027-01-03",
