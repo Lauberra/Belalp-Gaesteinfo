@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-02T09:16:00+01:00",
+  "aktualisiert": "2027-01-02T09:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 10,
@@ -17,17 +17,17 @@
   "anlagen": [
     {
       "name": "2326 Sparrhorn",
-      "betrieb": "in Vorbereitung",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "Kelchbach",
-      "betrieb": "in Vorbereitung",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "Bruchegg",
-      "betrieb": "in Vorbereitung",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -47,12 +47,12 @@
     },
     {
       "name": "Stafellift",
-      "betrieb": "in Vorbereitung",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
       "name": "Färrich",
-      "betrieb": "in Vorbereitung",
+      "betrieb": "offen",
       "zustand": ""
     },
     {
@@ -587,24 +587,24 @@
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-02T09:20:00+01:00",
+    "stand": "2027-01-02T09:30:00+01:00",
     "aktuell": {
-      "temp": -6.4,
+      "temp": -6.3,
       "icon": 19
     },
     "tage": [
       {
         "datum": "2027-01-02",
-        "icon": 11,
+        "icon": 19,
         "max": -6,
         "min": -10,
-        "niederschlagMm": 7.0
+        "niederschlagMm": 6.9
       },
       {
         "datum": "2027-01-03",
-        "icon": 2,
+        "icon": 1,
         "max": -9,
-        "min": -14,
+        "min": -13,
         "niederschlagMm": 0.0
       },
       {
