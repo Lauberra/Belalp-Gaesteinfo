@@ -1,6 +1,6 @@
 {
   "quelle": "https://www.belalp.ch/de/pisten-status",
-  "aktualisiert": "2027-01-02T13:16:00+01:00",
+  "aktualisiert": "2027-01-02T13:32:00+01:00",
   "saisonstart": "2026-12-12",
   "schnee": {
     "ortCm": 10,
@@ -504,6 +504,11 @@
   ],
   "weitere": [
     {
+      "name": "Einkaufsladen Commisso",
+      "betrieb": "offen",
+      "zustand": ""
+    },
+    {
       "name": "Winterschatzsuche im Hexenland",
       "betrieb": "offen",
       "zustand": ""
@@ -577,28 +582,23 @@
       "name": "Wildbeobachtungsposten Holzji",
       "betrieb": "geschlossen",
       "zustand": ""
-    },
-    {
-      "name": "Einkaufsladen Commisso",
-      "betrieb": "offen",
-      "zustand": ""
     }
   ],
   "wetter": {
     "ort": "3914 Belalp",
     "quelle": "MeteoSchweiz",
-    "stand": "2027-01-02T13:20:00+01:00",
+    "stand": "2027-01-02T13:30:00+01:00",
     "aktuell": {
-      "temp": -4.7,
+      "temp": -4.5,
       "icon": 16
     },
     "tage": [
       {
         "datum": "2027-01-02",
         "icon": 11,
-        "max": -5,
+        "max": -4,
         "min": -10,
-        "niederschlagMm": 7.4
+        "niederschlagMm": 6.7
       },
       {
         "datum": "2027-01-03",
